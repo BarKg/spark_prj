@@ -1,0 +1,18 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Spark & Checkpoints
+checkpoint/
+checkpoints/
+metastore_db/
+derby.log
+*.parquet
+*.crc
+
+# OS & IDE
+.DS_Store
+.idea/
+.vscode/
+*.log
