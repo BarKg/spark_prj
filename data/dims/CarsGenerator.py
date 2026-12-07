@@ -1,9 +1,13 @@
-import pyspark
-from pyspark.sql import SparkSession
-from pyspark.sql.types import StructType, StructField, IntegerType, StringType
+from pathlib import Path
 import sys
-sys.path.append("/home/developer")
-from ex.my_spark_project.schema import CarsGenerator_schema
+import pyspark
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from config import CARS_DATA_PATH
+from schema import CarsGenerator_schema
 # import random
 
 # # יצירת 20 מזהיי car_id ייחודיים בני 7 ספרות (בין 1,000,000 ל-9,999,999)
@@ -51,6 +55,6 @@ df.show(7, truncate=False)
 print("\nSchema:")
 df.printSchema()
 
-df.write.mode("overwrite").parquet("home/prj/data/dims/CarsGenerator/")
+df.write.mode("overwrite").parquet(CARS_DATA_PATH)
 
 spark.stop()

@@ -1,9 +1,13 @@
-import pyspark
-from pyspark.sql import SparkSession
-from pyspark.sql.types import StructType, StructField, IntegerType, StringType
+from pathlib import Path
 import sys
-sys.path.append("/home/developer")
-from ex.my_spark_project.schema import car_models_schema
+import pyspark
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from config import CAR_MODELS_PATH
+from schema import car_models_schema
 
 data = [
     (1, "Mazda", "3"),
@@ -23,6 +27,6 @@ df.show(7, truncate=False)
 print("\nSchema:")
 df.printSchema()
 
-df.write.mode("overwrite").parquet("home/prj/data/dims/car_models/")
+df.write.mode("overwrite").parquet(CAR_MODELS_PATH)
 
 spark.stop()

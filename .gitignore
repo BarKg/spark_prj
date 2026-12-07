@@ -3,9 +3,10 @@ __pycache__/
 *.pyc
 *.pyo
 
-# Spark & Checkpoints
+# Spark, Checkpoints & Local Output
 checkpoint/
 checkpoints/
+output/
 metastore_db/
 derby.log
 *.parquet
